@@ -1,3 +1,6 @@
+## [2.2.0] - 2026-11-30
+* Raises the minimum SDK to Dart 3.12 and Flutter 3.44.
+
 ## [2.1.5] - 2026-11-12
 * Rebuilding `OctoImage` with the same `image` and `memCacheWidth`/`memCacheHeight`
   no longer reloads the image and replays its placeholder fade on Flutter versions
