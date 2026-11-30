@@ -16,9 +16,9 @@ Widget _app(ImageProvider image, {required bool progress}) => MaterialApp(
       gaplessPlayback: true,
       placeholderBuilder: progress ? null : (_) => const Placeholder(),
       progressIndicatorBuilder: progress
-          ? (_, __) => const CircularProgressIndicator()
+          ? (_, _) => const CircularProgressIndicator()
           : null,
-      errorBuilder: (_, __, ___) => const Icon(Icons.error),
+      errorBuilder: (_, _, _) => const Icon(Icons.error),
     ),
   ),
 );
