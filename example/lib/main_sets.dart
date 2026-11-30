@@ -39,9 +39,7 @@ class OctoImagePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Set Demo'),
-      ),
+      appBar: AppBar(title: const Text('Set Demo')),
       body: ListView(children: sets.map((element) => _row(element)).toList()),
     );
   }

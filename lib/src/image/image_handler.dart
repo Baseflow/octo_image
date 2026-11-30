@@ -14,20 +14,16 @@ import 'fade_widget.dart';
 /// their own `==`.
 Object imageIdentity(ImageProvider image) =>
     image is ResizeImage && image.runtimeType == ResizeImage
-        ? (
-            imageIdentity(image.imageProvider),
-            image.width,
-            image.height,
-            image.policy,
-            image.allowUpscaling,
-          )
-        : image;
+    ? (
+        imageIdentity(image.imageProvider),
+        image.width,
+        image.height,
+        image.policy,
+        image.allowUpscaling,
+      )
+    : image;
 
-enum _PlaceholderType {
-  none,
-  static,
-  progress,
-}
+enum _PlaceholderType { none, static, progress }
 
 class ImageHandler {
   /// The image that should be shown.
@@ -232,13 +228,17 @@ class ImageHandler {
           curve: fadeOutCurve,
           direction: AnimationDirection.reverse,
           child: disappearing,
-        )
+        ),
       ],
     );
   }
 
-  Widget _imageBuilder(BuildContext context, Widget child, int? frame,
-      bool wasSynchronouslyLoaded) {
+  Widget _imageBuilder(
+    BuildContext context,
+    Widget child,
+    int? frame,
+    bool wasSynchronouslyLoaded,
+  ) {
     _isLoaded = frame != null;
     if (frame == null) {
       return child;
@@ -246,8 +246,12 @@ class ImageHandler {
     return _image(context, child);
   }
 
-  Widget _placeholderBuilder(BuildContext context, Widget child, int? frame,
-      bool wasSynchronouslyLoaded) {
+  Widget _placeholderBuilder(
+    BuildContext context,
+    Widget child,
+    int? frame,
+    bool wasSynchronouslyLoaded,
+  ) {
     _isLoaded = frame != null;
     if (frame == null) {
       if (placeholderFadeInDuration != Duration.zero) {
@@ -263,10 +267,7 @@ class ImageHandler {
     if (wasSynchronouslyLoaded && !alwaysShowPlaceHolder) {
       return _image(context, child);
     }
-    return _stack(
-      _image(context, child),
-      _placeholder(context),
-    );
+    return _stack(_image(context, child), _placeholder(context));
   }
 
   bool _wasSynchronouslyLoaded = false;
@@ -276,23 +277,27 @@ class ImageHandler {
   /// Whether the image has shown its first frame or the error widget.
   bool get hasShown => _isLoaded || _hasShownError;
 
-  Widget _preLoadingBuilder(BuildContext context, Widget child, int? frame,
-      bool wasSynchronouslyLoaded) {
+  Widget _preLoadingBuilder(
+    BuildContext context,
+    Widget child,
+    int? frame,
+    bool wasSynchronouslyLoaded,
+  ) {
     _wasSynchronouslyLoaded = wasSynchronouslyLoaded;
     _isLoaded = frame != null;
     return child;
   }
 
   Widget _loadingBuilder(
-      BuildContext context, Widget child, ImageChunkEvent? loadingProgress) {
+    BuildContext context,
+    Widget child,
+    ImageChunkEvent? loadingProgress,
+  ) {
     if (_isLoaded) {
       if (_wasSynchronouslyLoaded) {
         return _image(context, child);
       }
-      return _stack(
-        _image(context, child),
-        _progressIndicator(context, null),
-      );
+      return _stack(_image(context, child), _progressIndicator(context, null));
     }
 
     if (placeholderFadeInDuration != Duration.zero) {
@@ -327,10 +332,13 @@ class ImageHandler {
   }
 
   Widget _progressIndicator(
-      BuildContext context, ImageChunkEvent? loadingProgress) {
+    BuildContext context,
+    ImageChunkEvent? loadingProgress,
+  ) {
     if (progressIndicatorBuilder == null) {
       throw StateError(
-          'Try to build progressIndicatorBuilder with progressIndicatorBuilder null');
+        'Try to build progressIndicatorBuilder with progressIndicatorBuilder null',
+      );
     }
     return progressIndicatorBuilder!(context, loadingProgress);
   }

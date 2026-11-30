@@ -13,12 +13,7 @@ class OctoImageTransformer {
   /// Clips the image as a circle, like a [CircleAvatar]
   static OctoImageBuilder circleAvatar() {
     return (context, child) => Center(
-          child: AspectRatio(
-            aspectRatio: 1.0,
-            child: ClipOval(
-              child: child,
-            ),
-          ),
-        );
+      child: AspectRatio(aspectRatio: 1.0, child: ClipOval(child: child)),
+    );
   }
 }

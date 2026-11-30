@@ -24,15 +24,9 @@ class OctoImagePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('OctoImage Demo'),
-      ),
+      appBar: AppBar(title: const Text('OctoImage Demo')),
       body: ListView(
-        children: [
-          _customImage(),
-          const SizedBox(height: 16),
-          _circleAvatar(),
-        ],
+        children: [_customImage(), const SizedBox(height: 16), _circleAvatar()],
       ),
     );
   }
