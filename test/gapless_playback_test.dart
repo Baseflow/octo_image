@@ -56,6 +56,20 @@ List<ImageProvider> _imagesInTree() => find
     .map((e) => (e.widget as Image).image)
     .toList();
 
+/// Runs garbage collection until [ref] is cleared, for at most about a second.
+///
+/// [forceGC] only waits for GC cycles. Work outside the fake clock, such as an
+/// image decode that is still finishing, can hold the target a little longer,
+/// so one round now and then fails on a slow CI runner. A real leak still
+/// holds the target after every round.
+Future<void> _collect(WidgetTester tester, WeakReference<Object> ref) =>
+    tester.runAsync(() async {
+      for (var i = 0; i < 20 && ref.target != null; i++) {
+        await forceGC(fullGcCycles: 2);
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+      }
+    });
+
 void main() {
   for (final progress in [false, true]) {
     final builder = progress
@@ -120,7 +134,7 @@ void main() {
         imageCache
           ..clear()
           ..clearLiveImages();
-        await tester.runAsync(() => forceGC(fullGcCycles: 2));
+        await _collect(tester, a);
         expect(a.target, isNull);
 
         await tester.pumpAndSettle();
