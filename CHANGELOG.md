@@ -1,3 +1,6 @@
+## [2.3.0] - 2026-12-01
+* Raises the minimum SDK to Dart 3.12 and Flutter 3.44.
+
 ## [2.2.0] - 2026-12-01
 * Add `onLoaded` and `onLoadError` to `OctoImage` and `OctoImage.fromSet`.
   `onLoaded` gets an `OctoImageLoadInfo` with the decoded image size and the

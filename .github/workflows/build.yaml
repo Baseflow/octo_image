@@ -14,9 +14,8 @@ on:
 
 env:
   FLUTTER_VERSION: "3.47.4"
-  # Before 3.38, where ResizeImage has no value ==, which the memCache tests
-  # rely on to catch a regression.
-  LEGACY_FLUTTER_VERSION: "3.32.8"
+  # The minimum Flutter in pubspec.yaml, so the tests also run on the floor.
+  LEGACY_FLUTTER_VERSION: "3.44.9"
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:

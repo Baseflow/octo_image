@@ -12,22 +12,24 @@ void main() {
   testWidgets('errorBuilder called when image fails', (tester) async {
     // Create the widget by telling the tester to build it.
     var thrown = false;
-    await tester.pumpWidget(MyWidget(
-      useCase: TestUseCase.loadAndFail,
-      onError: () => thrown = true,
-    ));
+    await tester.pumpWidget(
+      MyWidget(useCase: TestUseCase.loadAndFail, onError: () => thrown = true),
+    );
     await tester.pumpAndSettle();
     expect(thrown, isTrue);
   });
 
-  testWidgets("errorBuilder doesn't call when image doesn't fail",
-      (tester) async {
+  testWidgets("errorBuilder doesn't call when image doesn't fail", (
+    tester,
+  ) async {
     // Create the widget by telling the tester to build it.
     var thrown = false;
-    await tester.pumpWidget(MyWidget(
-      useCase: TestUseCase.loadAndSuccess,
-      onError: () => thrown = true,
-    ));
+    await tester.pumpWidget(
+      MyWidget(
+        useCase: TestUseCase.loadAndSuccess,
+        onError: () => thrown = true,
+      ),
+    );
     await tester.pumpAndSettle();
     expect(thrown, isFalse);
   });
@@ -36,11 +38,13 @@ void main() {
     // Create the widget by telling the tester to build it.
     var placeholderShown = false;
     var thrown = false;
-    await tester.pumpWidget(MyWidget(
-      useCase: TestUseCase.loadAndFail,
-      onPlaceHolder: () => placeholderShown = true,
-      onError: () => thrown = true,
-    ));
+    await tester.pumpWidget(
+      MyWidget(
+        useCase: TestUseCase.loadAndFail,
+        onPlaceHolder: () => placeholderShown = true,
+        onError: () => thrown = true,
+      ),
+    );
     await tester.pumpAndSettle();
     expect(thrown, isTrue);
     expect(placeholderShown, isTrue);
@@ -50,11 +54,13 @@ void main() {
     // Create the widget by telling the tester to build it.
     var placeholderShown = false;
     var thrown = false;
-    await tester.pumpWidget(MyWidget(
-      useCase: TestUseCase.loadAndSuccess,
-      onPlaceHolder: () => placeholderShown = true,
-      onError: () => thrown = true,
-    ));
+    await tester.pumpWidget(
+      MyWidget(
+        useCase: TestUseCase.loadAndSuccess,
+        onPlaceHolder: () => placeholderShown = true,
+        onError: () => thrown = true,
+      ),
+    );
     await tester.pumpAndSettle();
     expect(thrown, isFalse);
     expect(placeholderShown, isTrue);
@@ -64,11 +70,13 @@ void main() {
     // Create the widget by telling the tester to build it.
     var placeholderShown = false;
     var thrown = false;
-    await tester.pumpWidget(MyWidget(
-      useCase: TestUseCase.loadAndSuccess,
-      onPlaceHolder: () => placeholderShown = true,
-      onError: () => thrown = true,
-    ));
+    await tester.pumpWidget(
+      MyWidget(
+        useCase: TestUseCase.loadAndSuccess,
+        onPlaceHolder: () => placeholderShown = true,
+        onError: () => thrown = true,
+      ),
+    );
     await tester.pumpAndSettle();
     expect(thrown, isFalse);
     expect(placeholderShown, isTrue);
@@ -78,11 +86,13 @@ void main() {
     // Create the widget by telling the tester to build it.
     var progressIndicatorCalled = 0;
     var thrown = false;
-    await tester.pumpWidget(MyWidget(
-      useCase: TestUseCase.loadAndSuccess,
-      onProgress: () => progressIndicatorCalled++,
-      onError: () => thrown = true,
-    ));
+    await tester.pumpWidget(
+      MyWidget(
+        useCase: TestUseCase.loadAndSuccess,
+        onProgress: () => progressIndicatorCalled++,
+        onError: () => thrown = true,
+      ),
+    );
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 10));
     }
@@ -90,26 +100,30 @@ void main() {
     expect(progressIndicatorCalled, 11);
   });
 
-  testWidgets('rebuild with the same memCache size keeps the loaded image',
-      (tester) async {
+  testWidgets('rebuild with the same memCache size keeps the loaded image', (
+    tester,
+  ) async {
     Widget octo(BoxFit fit) => Directionality(
-          textDirection: TextDirection.ltr,
-          child: OctoImage(
-            image: MemoryImage(kTransparentImage),
-            memCacheWidth: 10,
-            memCacheHeight: 20,
-            gaplessPlayback: true,
-            fit: fit,
-            placeholderBuilder: (_) => const Text('placeholder'),
-          ),
-        );
+      textDirection: TextDirection.ltr,
+      child: OctoImage(
+        image: MemoryImage(kTransparentImage),
+        memCacheWidth: 10,
+        memCacheHeight: 20,
+        gaplessPlayback: true,
+        fit: fit,
+        placeholderBuilder: (_) => const Text('placeholder'),
+      ),
+    );
     // Precached so the image has really shown: only then can a wrong image
     // change keep it as the previous image under gapless playback.
     await tester.pumpWidget(const MaterialApp(home: SizedBox()));
     final context = tester.element(find.byType(SizedBox));
-    await tester.runAsync(() => precacheImage(
+    await tester.runAsync(
+      () => precacheImage(
         ResizeImage(MemoryImage(kTransparentImage), width: 10, height: 20),
-        context));
+        context,
+      ),
+    );
     await tester.pumpWidget(octo(BoxFit.cover));
     final imageState = tester.state(find.byType(Image));
 
@@ -121,23 +135,27 @@ void main() {
     expect(tester.widget<Image>(find.byType(Image)).fit, BoxFit.contain);
   });
 
-  testWidgets('rebuild with a different memCache size loads the new image',
-      (tester) async {
+  testWidgets('rebuild with a different memCache size loads the new image', (
+    tester,
+  ) async {
     Widget octo(int width) => Directionality(
-          textDirection: TextDirection.ltr,
-          child: OctoImage(
-            image: MemoryImage(kTransparentImage),
-            memCacheWidth: width,
-            memCacheHeight: 20,
-            gaplessPlayback: true,
-            placeholderBuilder: (_) => const Text('placeholder'),
-          ),
-        );
+      textDirection: TextDirection.ltr,
+      child: OctoImage(
+        image: MemoryImage(kTransparentImage),
+        memCacheWidth: width,
+        memCacheHeight: 20,
+        gaplessPlayback: true,
+        placeholderBuilder: (_) => const Text('placeholder'),
+      ),
+    );
     await tester.pumpWidget(const MaterialApp(home: SizedBox()));
     final context = tester.element(find.byType(SizedBox));
-    await tester.runAsync(() => precacheImage(
+    await tester.runAsync(
+      () => precacheImage(
         ResizeImage(MemoryImage(kTransparentImage), width: 10, height: 20),
-        context));
+        context,
+      ),
+    );
     await tester.pumpWidget(octo(10));
 
     await tester.pumpWidget(octo(30));
@@ -176,25 +194,34 @@ void main() {
     test('differs when the wrapped provider differs', () {
       expect(
         imageIdentity(ResizeImage(provider, width: 10)),
-        isNot(imageIdentity(ResizeImage(
-            MemoryImage(Uint8List.fromList(kTransparentImage)),
-            width: 10))),
+        isNot(
+          imageIdentity(
+            ResizeImage(
+              MemoryImage(Uint8List.fromList(kTransparentImage)),
+              width: 10,
+            ),
+          ),
+        ),
       );
     });
 
     test('leaves ResizeImage subclasses to their own ==', () {
       expect(
         imageIdentity(_VariantResizeImage(provider, width: 10, variant: 'a')),
-        isNot(imageIdentity(
-            _VariantResizeImage(provider, width: 10, variant: 'b'))),
+        isNot(
+          imageIdentity(_VariantResizeImage(provider, width: 10, variant: 'b')),
+        ),
       );
     });
   });
 }
 
 class _VariantResizeImage extends ResizeImage {
-  const _VariantResizeImage(super.imageProvider,
-      {super.width, required this.variant});
+  const _VariantResizeImage(
+    super.imageProvider, {
+    super.width,
+    required this.variant,
+  });
 
   final String variant;
 
@@ -220,9 +247,9 @@ class MyWidget extends StatelessWidget {
     VoidCallback? onProgress,
     VoidCallback? onPlaceHolder,
     VoidCallback? onError,
-  })  : progressBuilder = getProgress(onProgress),
-        placeholderBuilder = getPlaceholder(onPlaceHolder),
-        errorBuilder = getErrorBuilder(onError);
+  }) : progressBuilder = getProgress(onProgress),
+       placeholderBuilder = getPlaceholder(onPlaceHolder),
+       errorBuilder = getErrorBuilder(onError);
 
   static OctoProgressIndicatorBuilder? getProgress(VoidCallback? onProgress) {
     if (onProgress == null) return null;

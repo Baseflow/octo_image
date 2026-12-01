@@ -177,10 +177,9 @@ replaced images can be garbage collected. `load_callbacks_test.dart` covers
 on real time, so it advances both (see `_settle` there). There are no golden
 tests.
 
-CI also runs `flutter test` on `LEGACY_FLUTTER_VERSION`, a Flutter before 3.38.
-Only there does `ResizeImage` lack a value `==`, so only there do the memCache
-tests in `octo_image_test.dart` catch a switch from `imageIdentity` back to
-`==`. Keep that version below 3.38 until the minimum Flutter is raised past it.
+CI also runs `flutter test` on `LEGACY_FLUTTER_VERSION`, the minimum Flutter
+in `pubspec.yaml` (currently 3.44). Keep the two in step when the minimum
+changes.
 
 Not covered directly: `ImageHandler`, the `OctoSet` factories, and
 `OctoImage.fromSet`.

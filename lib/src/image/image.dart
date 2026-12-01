@@ -6,20 +6,13 @@ import 'image_load_observer.dart';
 
 typedef OctoImageBuilder = Widget Function(BuildContext context, Widget child);
 typedef OctoPlaceholderBuilder = Widget Function(BuildContext context);
-typedef OctoProgressIndicatorBuilder = Widget Function(
-  BuildContext context,
-  ImageChunkEvent? progress,
-);
-typedef OctoErrorBuilder = Widget Function(
-  BuildContext context,
-  Object error,
-  StackTrace? stackTrace,
-);
+typedef OctoProgressIndicatorBuilder =
+    Widget Function(BuildContext context, ImageChunkEvent? progress);
+typedef OctoErrorBuilder =
+    Widget Function(BuildContext context, Object error, StackTrace? stackTrace);
 typedef OctoLoadedCallback = void Function(OctoImageLoadInfo info);
-typedef OctoLoadErrorCallback = void Function(
-  Object error,
-  StackTrace? stackTrace,
-);
+typedef OctoLoadErrorCallback =
+    void Function(Object error, StackTrace? stackTrace);
 
 /// Information about an image that finished loading, passed to
 /// [OctoImage.onLoaded].
@@ -43,7 +36,8 @@ class OctoImageLoadInfo {
   final bool synchronousCall;
 
   @override
-  String toString() => 'OctoImageLoadInfo(size: $size, elapsed: $elapsed, '
+  String toString() =>
+      'OctoImageLoadInfo(size: $size, elapsed: $elapsed, '
       'synchronousCall: $synchronousCall)';
 }
 
@@ -250,21 +244,17 @@ class OctoImage extends StatefulWidget {
     bool? gaplessPlayback,
     int? memCacheWidth,
     int? memCacheHeight,
-  })  : image = ResizeImage.resizeIfNeeded(
-          memCacheWidth,
-          memCacheHeight,
-          image,
-        ),
-        fadeOutDuration = fadeOutDuration ?? const Duration(milliseconds: 1000),
-        fadeOutCurve = fadeOutCurve ?? Curves.easeOut,
-        fadeInDuration = fadeInDuration ?? const Duration(milliseconds: 500),
-        fadeInCurve = fadeInCurve ?? Curves.easeIn,
-        alignment = alignment ?? Alignment.center,
-        repeat = repeat ?? ImageRepeat.noRepeat,
-        matchTextDirection = matchTextDirection ?? false,
-        filterQuality = filterQuality ?? FilterQuality.low,
-        placeholderFadeInDuration = placeholderFadeInDuration ?? Duration.zero,
-        gaplessPlayback = gaplessPlayback ?? false;
+  }) : image = ResizeImage.resizeIfNeeded(memCacheWidth, memCacheHeight, image),
+       fadeOutDuration = fadeOutDuration ?? const Duration(milliseconds: 1000),
+       fadeOutCurve = fadeOutCurve ?? Curves.easeOut,
+       fadeInDuration = fadeInDuration ?? const Duration(milliseconds: 500),
+       fadeInCurve = fadeInCurve ?? Curves.easeIn,
+       alignment = alignment ?? Alignment.center,
+       repeat = repeat ?? ImageRepeat.noRepeat,
+       matchTextDirection = matchTextDirection ?? false,
+       filterQuality = filterQuality ?? FilterQuality.low,
+       placeholderFadeInDuration = placeholderFadeInDuration ?? Duration.zero,
+       gaplessPlayback = gaplessPlayback ?? false;
 
   /// Creates an OctoWidget that displays an image with a predefined [OctoSet].
   /// The [image] is an ImageProvider and the OctoImage should work with any
@@ -318,25 +308,21 @@ class OctoImage extends StatefulWidget {
     bool? gaplessPlayback,
     int? memCacheWidth,
     int? memCacheHeight,
-  })  : image = ResizeImage.resizeIfNeeded(
-          memCacheWidth,
-          memCacheHeight,
-          image,
-        ),
-        imageBuilder = octoSet.imageBuilder,
-        placeholderBuilder = octoSet.placeholderBuilder,
-        progressIndicatorBuilder = octoSet.progressIndicatorBuilder,
-        errorBuilder = octoSet.errorBuilder,
-        fadeOutDuration = fadeOutDuration ?? const Duration(milliseconds: 1000),
-        fadeOutCurve = fadeOutCurve ?? Curves.easeOut,
-        fadeInDuration = fadeInDuration ?? const Duration(milliseconds: 500),
-        fadeInCurve = fadeInCurve ?? Curves.easeIn,
-        alignment = alignment ?? Alignment.center,
-        repeat = repeat ?? ImageRepeat.noRepeat,
-        matchTextDirection = matchTextDirection ?? false,
-        filterQuality = filterQuality ?? FilterQuality.low,
-        placeholderFadeInDuration = placeholderFadeInDuration ?? Duration.zero,
-        gaplessPlayback = gaplessPlayback ?? false;
+  }) : image = ResizeImage.resizeIfNeeded(memCacheWidth, memCacheHeight, image),
+       imageBuilder = octoSet.imageBuilder,
+       placeholderBuilder = octoSet.placeholderBuilder,
+       progressIndicatorBuilder = octoSet.progressIndicatorBuilder,
+       errorBuilder = octoSet.errorBuilder,
+       fadeOutDuration = fadeOutDuration ?? const Duration(milliseconds: 1000),
+       fadeOutCurve = fadeOutCurve ?? Curves.easeOut,
+       fadeInDuration = fadeInDuration ?? const Duration(milliseconds: 500),
+       fadeInCurve = fadeInCurve ?? Curves.easeIn,
+       alignment = alignment ?? Alignment.center,
+       repeat = repeat ?? ImageRepeat.noRepeat,
+       matchTextDirection = matchTextDirection ?? false,
+       filterQuality = filterQuality ?? FilterQuality.low,
+       placeholderFadeInDuration = placeholderFadeInDuration ?? Duration.zero,
+       gaplessPlayback = gaplessPlayback ?? false;
 
   @override
   State createState() => _OctoImageState();
@@ -359,10 +345,12 @@ class _OctoImageState extends State<OctoImage> {
     return ImageHandler(
       image: widget.image,
       imageBuilder: widget.imageBuilder,
-      placeholderBuilder:
-          previous != null ? previous.build : widget.placeholderBuilder,
-      progressIndicatorBuilder:
-          previous != null ? null : widget.progressIndicatorBuilder,
+      placeholderBuilder: previous != null
+          ? previous.build
+          : widget.placeholderBuilder,
+      progressIndicatorBuilder: previous != null
+          ? null
+          : widget.progressIndicatorBuilder,
       errorBuilder: widget.errorBuilder,
       placeholderFadeInDuration: widget.placeholderFadeInDuration,
       fadeOutDuration: widget.fadeOutDuration,
@@ -410,8 +398,7 @@ class _OctoImageState extends State<OctoImage> {
     (_loadObserver ??= ImageLoadObserver(
       onLoaded: () => widget.onLoaded,
       onLoadError: () => widget.onLoadError,
-    ))
-        .resolve(
+    )).resolve(
       widget.image,
       createLocalImageConfiguration(
         context,

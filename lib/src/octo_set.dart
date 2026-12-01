@@ -40,10 +40,14 @@ class OctoSet {
   }) {
     return OctoSet(
       placeholderBuilder: OctoPlaceholder.circleAvatar(
-          backgroundColor: backgroundColor, text: text),
+        backgroundColor: backgroundColor,
+        text: text,
+      ),
       imageBuilder: OctoImageTransformer.circleAvatar(),
-      errorBuilder:
-          OctoError.circleAvatar(backgroundColor: backgroundColor, text: text),
+      errorBuilder: OctoError.circleAvatar(
+        backgroundColor: backgroundColor,
+        text: text,
+      ),
     );
   }
 
@@ -51,8 +55,9 @@ class OctoSet {
   /// placeholder and [OctoError.icon] as error.
   factory OctoSet.circularIndicatorAndIcon({bool showProgress = false}) {
     return OctoSet(
-      placeholderBuilder:
-          showProgress ? null : OctoPlaceholder.circularProgressIndicator(),
+      placeholderBuilder: showProgress
+          ? null
+          : OctoPlaceholder.circularProgressIndicator(),
       progressIndicatorBuilder: showProgress
           ? OctoProgressIndicator.circularProgressIndicator()
           : null,

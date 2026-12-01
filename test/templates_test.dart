@@ -12,10 +12,7 @@ List<OctoPlaceholderBuilder> placeholderBuilders = [
 ];
 
 List<OctoErrorBuilder> errorBuilders = [
-  OctoError.circleAvatar(
-    backgroundColor: Colors.blue,
-    text: const Text('T'),
-  ),
+  OctoError.circleAvatar(backgroundColor: Colors.blue, text: const Text('T')),
   OctoError.icon(),
 ];
 
@@ -35,14 +32,9 @@ void main() {
                 for (var element in placeholderBuilders) {
                   var placeholder = element(context);
                   expect(placeholder, isNotNull);
-                  list.add(SizedBox(
-                    height: 100,
-                    child: placeholder,
-                  ));
+                  list.add(SizedBox(height: 100, child: placeholder));
                 }
-                return ListView(
-                  children: list,
-                );
+                return ListView(children: list);
               },
             ),
           ),
@@ -62,14 +54,9 @@ void main() {
                 for (var element in errorBuilders) {
                   var errorWidget = element(context, Exception(), null);
                   expect(errorWidget, isNotNull);
-                  list.add(SizedBox(
-                    height: 100,
-                    child: errorWidget,
-                  ));
+                  list.add(SizedBox(height: 100, child: errorWidget));
                 }
-                return ListView(
-                  children: list,
-                );
+                return ListView(children: list);
               },
             ),
           ),
@@ -95,14 +82,9 @@ void main() {
                     ),
                   );
                   expect(knownProgress, isNotNull);
-                  list.add(SizedBox(
-                    height: 100,
-                    child: knownProgress,
-                  ));
+                  list.add(SizedBox(height: 100, child: knownProgress));
                 }
-                return ListView(
-                  children: list,
-                );
+                return ListView(children: list);
               },
             ),
           ),
@@ -120,14 +102,9 @@ void main() {
                 for (var element in progressIndicators) {
                   var unknownProgress = element(context, null);
                   expect(unknownProgress, isNotNull);
-                  list.add(SizedBox(
-                    height: 100,
-                    child: unknownProgress,
-                  ));
+                  list.add(SizedBox(height: 100, child: unknownProgress));
                 }
-                return ListView(
-                  children: list,
-                );
+                return ListView(children: list);
               },
             ),
           ),
@@ -151,14 +128,9 @@ void main() {
                     ),
                   );
                   expect(unknownSize, isNotNull);
-                  list.add(SizedBox(
-                    height: 100,
-                    child: unknownSize,
-                  ));
+                  list.add(SizedBox(height: 100, child: unknownSize));
                 }
-                return ListView(
-                  children: list,
-                );
+                return ListView(children: list);
               },
             ),
           ),

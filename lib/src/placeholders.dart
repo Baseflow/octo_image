@@ -15,20 +15,15 @@ class OctoPlaceholder {
     required Widget text,
   }) {
     return (context) => SizedBox(
-          width: double.infinity,
-          height: double.infinity,
-          child: CircleAvatar(
-            backgroundColor: backgroundColor,
-            child: text,
-          ),
-        );
+      width: double.infinity,
+      height: double.infinity,
+      child: CircleAvatar(backgroundColor: backgroundColor, child: text),
+    );
   }
 
   /// Displays a simple [CircularProgressIndicator] with undetermined progress.
   static OctoPlaceholderBuilder circularProgressIndicator() {
-    return (context) => const Center(
-          child: CircularProgressIndicator(),
-        );
+    return (context) => const Center(child: CircularProgressIndicator());
   }
 
   /// Displays a frame as placeholer. From the framework [Placeholder] widget.
