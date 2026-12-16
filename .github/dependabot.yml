@@ -1,0 +1,40 @@
+version: 2
+
+# One pull request per package per month.
+multi-ecosystem-groups:
+  octo_image:
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "[octo_image]"
+
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      github-actions:
+        patterns: ["*"]
+    # Workflows pin major tags, which already pick up minor and patch releases.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
+
+  # octo_image
+  - package-ecosystem: "pub"
+    directory: "/"
+    patterns: ["*"]
+    multi-ecosystem-group: "octo_image"
+  - package-ecosystem: "pub"
+    directory: "/example"
+    patterns: ["*"]
+    multi-ecosystem-group: "octo_image"
+  - package-ecosystem: "gradle"
+    directory: "/example/android"
+    patterns: ["*"]
+    multi-ecosystem-group: "octo_image"
+    ignore:
+      - dependency-name: "dev.flutter.flutter-plugin-loader"
+      - dependency-name: "*"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
