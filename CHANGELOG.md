@@ -1,3 +1,7 @@
+## Unreleased
+
+* **BREAKING** Migrate from `package:flutter/material.dart` to `package:material_ui`. Requires Flutter 3.47+ / Dart 3.13+.
+
 ## [2.3.0] - 2026-12-01
 * Raises the minimum SDK to Dart 3.12 and Flutter 3.44.
 
